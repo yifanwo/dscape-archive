@@ -2,7 +2,7 @@
 
 Presenting digital relics and ruins unearthed from the storage room of HKUST Library. 
 
-Developed alongside the 2026-11-05 workshop **“(Vibe) Coding for Curating a Web-Native Exhibition,”** experimenting with various pathways and AI tools.
+Developed alongside the 2026-11-05 workshop **[“(Vibe) Coding for Curating a Web-Native Exhibition”](https://yifanwo.github.io/vibe-coding-exhibition-slides/)**, experimenting with various pathways and AI tools.
 
 ## Demos & Development
 
@@ -47,9 +47,9 @@ Developed alongside the 2026-11-05 workshop **“(Vibe) Coding for Curating a We
 - https://yifanwo.github.io/dscape-archive/1.0.7.html
 - Reference: https://unifiersofjapan.framer.website/
 
-**NOTE:** 
+### NOTE: 
 
-Paths are categorized and outlined in the workshop slides [(Vibe) Coding for Curating a Web-Native Exhibition](https://yifanwo.github.io/vibe-coding-exhibition-slides/).
+Paths are categorized and outlined in the workshop slides [(Vibe) Coding for Curating a Web-Native Exhibition](https://yifanwo.github.io/vibe-coding-exhibition-slides/), [GitHub Repo](https://github.com/yifanwo/vibe-coding-exhibition-slides#readme).
 
 ## Quick Poll & Comment
 
@@ -59,4 +59,7 @@ Which scroll choreography, visual style, storytelling format, or AI-assisted wor
 - https://yifanwo.github.io/dscape-archive/index.html
 
 ## Related
-[A "Minimal" (Vibe) Coding?](https://library.hkust.edu.hk/news-events/news/a-minimal-vibe-coding) · [DScape](https://library.hkust.edu.hk/news-events/news/dscape-an-antiquarian-landscape) · [Digital Scholarship](https://library.hkust.edu.hk/ds) · [HKUST Library](https://library.hkust.edu.hk)
+
+[A "Minimal" (Vibe) Coding?](https://library.hkust.edu.hk/news-events/news/a-minimal-vibe-coding) · [What is DScape?](https://library.hkust.edu.hk/news-events/news/dscape-an-antiquarian-landscape)
+
+[Digital Scholarship](https://library.hkust.edu.hk/ds) · [HKUST Library](https://library.hkust.edu.hk)
