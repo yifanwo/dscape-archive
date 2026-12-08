@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DScape Archive — Poll for 9 Experimental Demos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dejavu-sans@5.0.18/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dejavu-sans@5.0.18/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dejavu-sans-mono@5.0.18/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dejavu-sans-mono@5.0.18/700.css">
+  <style>
+    :root {
+      /* Mermaid Dream Extracted Poster Palette */
+      --lotus-pink-top: #F4A8C8;
+      --peach-blush: #F6C7D4;
+      --silk-cream: #F8EFE0;
+      --lower-rose: #EEA3C4;
+      --celadon-mist: #DCECE3;
+      --ivory-fade: #EFECE4;
+
+      /* Frosted Silk Surfaces & Signature Offset Rose Shadow Border */
+      --surface-card: rgba(250, 245, 238, 0.86);
+      --surface-strong: rgba(250, 245, 238, 0.93);
+      --shadow-ledge: 6px 10px 0px rgba(216, 59, 120, 0.11), 0 16px 36px -8px rgba(216, 59, 120, 0.13);
+      --shadow-ledge-hover: 8px 12px 0px rgba(216, 59, 120, 0.17), 0 22px 44px -8px rgba(216, 59, 120, 0.20);
+      --shadow-ledge-active: 6px 10px 0px rgba(46, 133, 132, 0.18), 0 18px 38px -8px rgba(46, 133, 132, 0.16);
+
+      /* Editorial Neobrutalist Pigments (Zero Harsh Black Borders) */
+      --carmine-rose: #D83B78;
+      --deep-rose: #8C244E;
+      --plum-ink: #3B1629;
+      --plum-body: #5E2F46;
+      --lotus-teal: #2E8584;
+      --porcelain-slate: #4D6B82;
+      --marker-pink: rgba(247, 178, 205, 0.65);
+      --marker-celadon: rgba(220, 236, 227, 0.82);
+
+      --radius-card: 24px;
+      --radius-inner: 16px;
+      --radius-pill: 999px;
+
+      --font-display: 'DejaVu Sans', 'Bitstream Vera Sans', 'Verdana', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'DejaVu Sans', 'Bitstream Vera Sans', 'Verdana', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'DejaVu Sans', 'Bitstream Vera Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Consolas', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(216, 59, 120, 0.38) rgba(248, 239, 224, 0.35);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(248, 239, 224, 0.45);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(246, 168, 201, 0.9) 0%, rgba(216, 59, 120, 0.6) 100%);
+      border-radius: 999px;
+      border: 1px solid rgba(250, 245, 238, 0.65);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, rgba(216, 59, 120, 0.85) 0%, rgba(140, 36, 78, 0.8) 100%);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--plum-ink);
+      background-color: var(--silk-cream);
+      line-height: 1.55;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Layer 1: Multi-Band Atmospheric Lotus & Celadon Horizon Wash */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background-image:
+        radial-gradient(ellipse 40% 30% at 68% 50%, rgba(220, 236, 227, 0.82) 0%, transparent 100%),
+        radial-gradient(ellipse 24% 28% at 12% 24%, rgba(220, 236, 227, 0.58) 0%, transparent 100%),
+        radial-gradient(ellipse 24% 28% at 88% 24%, rgba(220, 236, 227, 0.52) 0%, transparent 100%),
+        linear-gradient(
+          180deg,
+          rgba(244, 168, 200, 0.94) 0%,
+          rgba(246, 199, 212, 0.68) 18%,
+          rgba(248, 239, 224, 0.92) 36%,
+          rgba(248, 239, 224, 0.92) 64%,
+          rgba(238, 163, 196, 0.76) 78%,
+          rgba(239, 236, 228, 0.95) 91%,
+          rgba(239, 236, 228, 0.99) 100%
+        );
+    }
+
+    /* Layer 2: Tactile Washi Mineral-Pigment Fractal Noise Grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.36;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='washiGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0.03  0 1 0 0 0.01  0 0 1 0 0.02  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washiGrain)'/%3E%3C/svg%3E");
+    }
+
+    /* Decorative Left & Right Editorial Whisper Spines (Always Visible & Pinned to Background) */
+    .spine-left {
+      position: fixed;
+      left: 8px;
+      top: 24px;
+      bottom: 24px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .spine-left .spine-date {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--deep-rose);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    .spine-left .spine-index {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--carmine-rose);
+      opacity: 0.88;
+      white-space: nowrap;
+    }
+
+    .spine-right {
+      position: fixed;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      opacity: 0.55;
+      pointer-events: auto;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .spine-right {
+      pointer-events: auto !important;
+      z-index: 9999 !important;
+      isolation: isolate;
+    }
+
+    .spine-right a,
+    .spine-right a:visited,
+    .spine-right a:hover,
+    .spine-right a:focus {
+    color: inherit;
+    text-decoration: none;
+    pointer-events: auto !important;
+    cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .spine-left {
+        left: 16px;
+        top: 32px;
+        bottom: 32px;
+      }
+
+      .spine-left .spine-date {
+        font-size: 11.5px;
+      }
+
+      .spine-left .spine-index {
+        font-size: 11px;
+      }
+
+      .spine-right {
+        right: 16px;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+      }
+    }
+
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 34px 68px;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (min-width: 768px) {
+      .page-shell {
+        padding: 32px 52px 84px;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .page-shell {
+        padding-left: 64px;
+        padding-right: 64px;
+      }
+    }
+
+    /* Running Top Metadata Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .meta-running {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--carmine-rose);
+    }
+
+    .meta-running .sep {
+      color: var(--deep-rose);
+      opacity: 0.65;
+    }
+
+    .meta-running .edition {
+      color: var(--deep-rose);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--carmine-rose);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--carmine-rose);
+      color: var(--silk-cream);
+      box-shadow: 3px 5px 0px rgba(140, 36, 78, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--deep-rose);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-strong);
+      color: var(--plum-ink);
+      box-shadow: 3px 5px 0px rgba(216, 59, 120, 0.10);
+    }
+
+    .btn-secondary:hover {
+      background-color: #ffffff;
+      color: var(--carmine-rose);
+      transform: translateY(-1px);
+    }
+
+    .btn-vote {
+      background-color: rgba(246, 199, 212, 0.48);
+      color: var(--deep-rose);
+    }
+
+    .btn-vote:hover {
+      background-color: rgba(246, 199, 212, 0.85);
+      color: var(--plum-ink);
+    }
+
+    .btn-vote.is-selected {
+      background-color: var(--carmine-rose);
+      color: var(--silk-cream);
+      box-shadow: 3px 5px 0px rgba(140, 36, 78, 0.24);
+    }
+
+    .dream-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--carmine-rose);
+      color: var(--silk-cream);
+    }
+
+    /* Hero with Giant Faint Watermark Numeral */
+    .hero {
+      position: relative;
+      margin-bottom: 42px;
+      padding: 6px 0 4px;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      right: 4%;
+      top: -12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(7rem, 15vw, 12.5rem);
+      line-height: 0.9;
+      color: var(--carmine-rose);
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--carmine-rose);
+      margin: 14px 0 12px;
+    }
+
+    .hero h1 .ink {
+      color: var(--plum-ink);
+    }
+
+    .hero-lead {
+      font-family: var(--font-heading);
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--deep-rose);
+      margin: 0 0 12px;
+    }
+
+    .hero-quote {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--plum-body);
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .neo-mark {
+      background: var(--marker-pink);
+      color: var(--plum-ink);
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    /* Editorial Section Header (SECTION Kicker + Title + Right Index Numeral 0.1 / 0.2 / 0.3) */
+    .editorial-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid rgba(216, 59, 120, 0.16);
+    }
+
+    .sec-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--carmine-rose);
+    }
+
+    .sec-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--plum-ink);
+      margin: 0;
+    }
+
+    .section-caption {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--deep-rose);
+      margin: 0;
+    }
+
+    .sec-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--carmine-rose);
+    }
+
+    /* Zone 0.1: Active Browser Preview Stage */
+    .stage-section {
+      margin-bottom: 48px;
+    }
+
+    .browser-stage {
+      background: var(--surface-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-ledge);
+      overflow: hidden;
+    }
+
+    .browser-toolbar {
+      background: rgba(243, 220, 230, 0.88);
+      padding: 11px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .browser-url-bar {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(250, 245, 238, 0.94);
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--deep-rose);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--carmine-rose);
+      color: var(--silk-cream);
+    }
+
+    .iframe-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--carmine-rose);
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .iframe-label {
+        display: inline;
+      }
+    }
+
+    .stage-subbar {
+      padding: 10px 18px;
+      background: rgba(250, 245, 238, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(216, 59, 120, 0.10);
+    }
+
+    .stage-active-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stage-active-title {
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--plum-ink);
+    }
+
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      background: rgba(248, 239, 224, 0.8);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .stage-viewport {
+        height: 460px;
+      }
+    }
+
+    /* Zoomed-out 50% Desktop Scale Iframe */
+    .stage-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      transform: scale(0.5);
+      transform-origin: top left;
+      border: 0;
+      background: #ffffff;
+    }
+
+    /* Stage Switcher & Prev/Next Bar Under Live Stage */
+    .stage-switcher {
+      margin-top: 14px;
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius-inner);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-ledge);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .stage-step-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: rgba(248, 239, 224, 0.82);
+      color: var(--plum-ink);
+      box-shadow: 2px 3px 0px rgba(216, 59, 120, 0.09);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stage-step-pill:hover {
+      background: #ffffff;
+      color: var(--carmine-rose);
+      transform: translateY(-1px);
+    }
+
+    .stage-step-pill:focus-visible {
+      outline: 2px solid var(--carmine-rose);
+      outline-offset: 2px;
+    }
+
+    .stage-step-pill.is-active {
+      background: var(--carmine-rose);
+      color: var(--silk-cream);
+      box-shadow: 3px 5px 0px rgba(140, 36, 78, 0.24);
+    }
+
+    /* Zone 0.2: 9-Demo Curatorial Grid with Offset Rose Shadow Borders */
+    .catalog-section {
+      margin-bottom: 52px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 24px;
+    }
+
+    .demo-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--shadow-ledge);
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .demo-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: var(--shadow-ledge-hover);
+      background: var(--surface-strong);
+    }
+
+    .demo-card.is-active-stage {
+      box-shadow: var(--shadow-ledge-active);
+      background: var(--surface-strong);
+    }
+
+    .demo-card.is-favorite {
+      background: #FFFDF9;
+      box-shadow: 7px 11px 0px rgba(216, 59, 120, 0.26), 0 20px 40px -8px rgba(216, 59, 120, 0.22);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* 3 Palette-Tinted Tag Pills from Reference Image 2 */
+    .dream-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      display: inline-block;
+    }
+
+    .dream-tag.tint-rose {
+      background: rgba(216, 59, 120, 0.13);
+      color: var(--carmine-rose);
+    }
+
+    .dream-tag.tint-teal {
+      background: rgba(46, 133, 132, 0.15);
+      color: var(--lotus-teal);
+    }
+
+    .dream-tag.tint-slate {
+      background: rgba(77, 107, 130, 0.15);
+      color: var(--porcelain-slate);
+    }
+
+    .demo-index {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--carmine-rose);
+      opacity: 0.85;
+    }
+
+    .demo-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--plum-ink);
+      margin: 0 0 8px;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+    }
+
+    .demo-stack {
+      font-size: 13px;
+      color: var(--plum-body);
+      line-height: 1.5;
+      margin: 0 0 10px;
+    }
+
+    .demo-stack strong {
+      color: var(--plum-ink);
+      font-weight: 700;
+    }
+
+    /* Reference Highlight Strip (Inspired by Reference Image 1 Marker Strip) */
+    .ref-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(247, 178, 205, 0.42);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .ref-strip a {
+      color: var(--plum-ink);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ref-strip a:hover {
+      color: var(--carmine-rose);
+      text-decoration: underline;
+    }
+
+    .ref-strip .ref-tag {
+      color: var(--carmine-rose);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .card-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(216, 59, 120, 0.11);
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .file-slug {
+      color: var(--lotus-teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .file-slug:hover {
+      text-decoration: underline;
+      color: var(--carmine-rose);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+
+    /* Zone 0.3: Private Curator Ballot (Headless Google Form) */
+    .ballot-card {
+      background: var(--surface-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-ledge);
+    }
+
+    @media (min-width: 768px) {
+      .ballot-card {
+        padding: 36px 40px;
+      }
+    }
+
+    .ballot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .ballot-grid {
+        grid-template-columns: 38% 1fr;
+        gap: 38px;
+      }
+    }
+
+    .ballot-intro h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--carmine-rose);
+      margin: 12px 0 10px;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .ballot-intro p {
+      font-size: 14px;
+      color: var(--plum-body);
+      margin: 0 0 16px;
+    }
+
+    .privacy-note {
+      background: var(--marker-celadon);
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--plum-ink);
+    }
+
+    .privacy-note strong {
+      color: var(--lotus-teal);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--plum-ink);
+      margin-bottom: 8px;
+    }
+
+    .form-label .req {
+      color: var(--carmine-rose);
+    }
+
+    .pill-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-pill {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(248, 239, 224, 0.78);
+      box-shadow: 2px 3px 0px rgba(216, 59, 120, 0.10);
+      color: var(--plum-ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pill:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 3px 5px 0px rgba(216, 59, 120, 0.16);
+    }
+
+    .choice-pill:focus-visible {
+      outline: 2px solid var(--carmine-rose);
+      outline-offset: 2px;
+    }
+
+    .choice-pill.is-selected {
+      background: var(--carmine-rose);
+      color: var(--silk-cream);
+      box-shadow: 3px 5px 0px rgba(140, 36, 78, 0.25);
+    }
+
+    .choice-pill .pill-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .choice-pill .num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .choice-pill .ver {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(216, 59, 120, 0.13);
+      color: var(--carmine-rose);
+      flex-shrink: 0;
+    }
+
+    .choice-pill.is-selected .ver {
+      background: rgba(248, 239, 224, 0.22);
+      color: var(--silk-cream);
+    }
+
+    .choice-pill .pill-name {
+      line-height: 1.28;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--plum-ink);
+      background: rgba(248, 239, 224, 0.75);
+      border: 1.5px solid rgba(216, 59, 120, 0.18);
+      border-radius: 14px;
+      padding: 11px 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--carmine-rose);
+      background: #ffffff;
+      box-shadow: 3px 5px 0px rgba(216, 59, 120, 0.10);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .form-error {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--carmine-rose);
+      margin-top: 6px;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    .form-status.success {
+      background: var(--marker-celadon);
+      color: var(--plum-ink);
+      box-shadow: 3px 5px 0px rgba(46, 133, 132, 0.16);
+    }
+
+    /* Footer (Matches Reference Image 2 Center Pill + Spaced Monospace Bar) */
+    .footer {
+      margin-top: 56px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<!-- Decorative Left & Right Editorial Spines (outside body to avoid stacking context issues) -->
+  <div class="spine-left" aria-hidden="true">
+    <span class="spine-index">POLL | Vibe Coding Experiments Showcases</span>
+    <span class="spine-date">2026 | Oct-Dec</span>
+  </div>
+  <div class="spine-right" aria-hidden="true">
+     <a href="https://yifanwo.github.io/vibe-coding-exhibition-slides/"
+    style="color: inherit; text-decoration: none;">Slides</a>  •  <a href="https://github.com/yifanwo/dscape-archive" style="color: inherit; text-decoration: none;">Github</a>  •  <a href="https://library.hkust.edu.hk/news-events/news/a-minimal-vibe-coding" style="color: inherit; text-decoration: none;">Read more</a>
+  </div>
+
+  <body>
+
+  <div class="page-shell">
+    <!-- Top Editorial Metadata Bar -->
+    <header class="top-bar">
+      <div class="meta-running">
+        <span>DSCAPE ARCHIVE</span>
+        <span class="sep">|</span>
+        <span class="edition">PATHS 3–7 SHOWCASE</span>
+      </div>
+      <nav class="nav-actions" aria-label="Page sections">
+        <button type="button" class="btn btn-secondary" id="nav-stage-btn">▶ Live</button>
+        <button type="button" class="btn btn-secondary" id="nav-grid-btn">⋮ Menu</button>
+        <button type="button" class="btn btn-primary" id="nav-ballot-btn">♥ Vote</button>
+      </nav>
+    </header>
+
+    <!-- Hero with Giant Faint Watermark Numeral -->
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">1*️9</div>
+      <div class="hero-inner">
+        <span class="dream-pill">WORKSHOP · Vibe coding · curating</span>
+        <h1>
+          One Archive,<br>
+          <span class="ink">Nine</span> Pathways
+        </h1>
+        <p class="hero-lead">
+          "Minimal"-(Vibe)-Coding
+        </p>
+        <p class="hero-quote">
+          See how nine <span class="neo-mark">human-orchestrated</span> workflows combining <span class="neo-mark">hybrid</span> and <span class="neo-mark">minimal</span> AI assistance interpret the same DScape Archive through experiments with different prompts, models, GSAP, ASCII, and Twine.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 0.1: Single Active Interactive Preview Stage -->
+    <section class="stage-section" id="stage-section" aria-labelledby="stage-heading">
+      <div class="editorial-section-head">
+        <div class="sec-left">
+          <span class="sec-kicker">LIVE</span>
+          <div class="sec-title-row">
+            <h2 class="section-title" id="stage-heading">Exhibition Showcase</h2>
+            <p class="section-caption" id="stage-subtitle">50% zoom preview</p>
+          </div>
+        </div>
+        <div class="sec-right">
+          <span class="sec-num">▶</span>
+        </div>
+      </div>
+
+      <div class="browser-stage">
+        <div class="browser-toolbar">
+          <div class="browser-dots" aria-hidden="true">
+            <span style="background:#D83B78"></span>
+            <span style="background:#E89954"></span>
+            <span style="background:#3E8E8D"></span>
+          </div>
+          <div class="browser-url-bar" id="stage-url-display">https://yifanwo.github.io/dscape-archive/1.0.3.html</div>
+          <div class="toolbar-meta">
+            <span class="online-pill">● ONLINE</span>
+            <span class="iframe-label">| IFRAME |</span>
+          </div>
+        </div>
+
+        <div class="stage-subbar">
+          <div class="stage-active-info">
+            <span class="dream-tag tint-rose" id="stage-path-pill">PATH 3</span>
+            <span class="stage-active-title" id="stage-active-title">01 · Prompt w/ Cursor</span>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-vote" id="stage-vote-btn">♥ Select Demo 01 as Favorite</button>
+            <a
+              href="https://yifanwo.github.io/dscape-archive/1.0.3.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="stage-open-btn"
+            >
+              Open Full ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="stage-viewport">
+          <!-- Populated dynamically with zoomed-out 50% live iframe -->
+        </div>
+      </div>
+
+      <div class="stage-switcher" aria-label="Live stage demo switcher">
+        <button type="button" class="btn btn-secondary" id="stage-prev-btn">← Prev</button>
+        <div class="stage-step-pills" id="stage-step-pills" role="tablist" aria-label="Jump to demo on stage">
+          <!-- Populated dynamically with 01–09 switcher pills -->
+        </div>
+        <button type="button" class="btn btn-secondary" id="stage-next-btn">Next →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 0.2: 9-Demo Curatorial Grid -->
+    <section class="catalog-section" id="catalog-section" aria-labelledby="catalog-heading">
+      <div class="editorial-section-head">
+        <div class="sec-left">
+          <span class="sec-kicker">MENU</span>
+          <div class="sec-title-row">
+            <h2 class="section-title" id="catalog-heading">Nine Experiments</h2>
+            <p class="section-caption">Preview any demo on stage 📽️ or mark your favorite for the ballot 🗳</p>
+          </div>
+        </div>
+        <div class="sec-right">
+          <span class="sec-num">⋮</span>
+        </div>
+      </div>
+
+      <div class="demo-grid" id="demo-grid">
+        <!-- Rendered from DEMO_CATALOG -->
+      </div>
+    </section>
+
+    <!-- SECTION 0.3: Private Curator Ballot (Headless Google Form) -->
+    <section id="ballot-section" aria-labelledby="ballot-heading">
+      <div class="editorial-section-head">
+        <div class="sec-left">
+          <span class="sec-kicker">VOTE</span>
+          <div class="sec-title-row">
+            <h2 class="section-title" id="ballot-heading">Poll & Comments</h2>
+            <p class="section-caption">Select your ♥ favorite demo and leave a private note 🖋</p>
+          </div>
+        </div>
+        <div class="sec-right">
+          <span class="sec-num">♥</span>
+        </div>
+      </div>
+
+      <div class="ballot-card">
+        <div class="ballot-grid">
+          <div class="ballot-intro">
+            <span class="dream-pill">🗳</span>
+            <h3>Pick Your Favorite &amp; Share a Note</h3>
+            <p>
+              Which scroll choreography, visual style, storytelling format, or AI-assisted workflow resonated most with you? Choose one of the nine demos and leave your thoughts.
+            </p>
+            <div class="privacy-note">
+              <strong>Private Ballot</strong>
+              Votes and comments are sent privately to the curator via Google Form and are not shown publicly.
+            </div>
+          </div>
+
+          <form id="ballot-form" novalidate>
+            <!-- Honeypot field against automated spam -->
+            <input type="text" name="website_hp" id="website-hp" tabindex="-1" autocomplete="off" style="display:none">
+
+            <div class="form-group">
+              <label class="form-label">1. Favorite Demo <span class="req">*</span></label>
+              <div class="pill-selector-grid" id="ballot-pills" role="radiogroup" aria-label="Favorite demo selection">
+                <!-- Synced 9 demo radio pills -->
+              </div>
+              <div class="form-error" id="demo-error">Please select one of the 9 demos above before submitting.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reader-comment">2. Private Comments</label>
+              <textarea
+                id="reader-comment"
+                class="form-textarea"
+                maxlength="500"
+                placeholder="What stood out in this demo’s visual style, scroll pacing, or narrative?"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-ballot-btn">
+              Submit Vote &amp; Note →
+            </button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="dream-pill">2026 • DSCAPE ARCHIVE</span>
+      <div class="footer-meta">
+        <a href="https://library.hkust.edu.hk/news-events/news/dscape-an-antiquarian-landscape" style="color: inherit; text-decoration: none;">DScape</a> &nbsp;•&nbsp; <a href="https://library.hkust.edu.hk/ds" style="color: inherit; text-decoration: none;">Digital Scholarship</a> &nbsp;•&nbsp; <a href="https://library.hkust.edu.hk/" style="color: inherit; text-decoration: none;">HKUST Library</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+
+    const GOOGLE_FORM_CONFIG = {
+      formActionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc6ybVnKp1_zYs9QD01xOBSZSTjThUKdnb38_mG_-B36DcGWA/formResponse",
+      entryIds: {
+        favoriteDemo: "entry.1090912336", // Question 1: Favorite Demo
+        comment:      "entry.1753579546"  // Question 2: Private Comments
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. 9 EXPERIMENTAL DEMOS (PATHS 3–7)
+     * ============================================================================
+     */
+    const DEMO_CATALOG = [
+      {
+        id: "01",
+        slug: "1.0.3.html",
+        tint: "tint-rose",
+        pathLabel: "PATH 3 / PROMPT W/ CURSOR",
+        title: "Prompt-to-Site Archive",
+        builtWith: "Grok 4.7, Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.3.html",
+        refLabel: "motionsites.ai (feathers-atlas)",
+        refUrl: "https://motionsites.ai/3d-websites?prompt=feathers-atlas"
+      },
+      {
+        id: "02",
+        slug: "1.0.4.html",
+        tint: "tint-rose",
+        pathLabel: "PATH 4 / NL W/ CURSOR",
+        title: "Agentic NL Archive",
+        builtWith: "Grok 4.7, Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.4.html",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: "03",
+        slug: "1.0.5-1.html",
+        tint: "tint-teal",
+        pathLabel: "PATH 5 / STYLE + SCROLL",
+        title: "Particle & Glitch Art",
+        builtWith: "Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.5-1.html",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: "04",
+        slug: "1.0.5-2.html",
+        tint: "tint-teal",
+        pathLabel: "PATH 5 / STYLE + SCROLL",
+        title: "Acid Particle + Story (MiniMax)",
+        builtWith: "MiniMax-M3.1-Flash, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.5-2.html",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: "05",
+        slug: "1.0.5-3.html",
+        tint: "tint-teal",
+        pathLabel: "PATH 5 / STYLE + SCROLL",
+        title: "Acid Particle + Story (Argon)",
+        builtWith: "Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.5-3.html",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: "06",
+        slug: "1.0.5-4.html",
+        tint: "tint-teal",
+        pathLabel: "PATH 5 / STYLE + SCROLL",
+        title: "ASCII + Story Sections",
+        builtWith: "Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.5-4.html",
+        refLabel: "github.com/stackedlol/ascii-sharks",
+        refUrl: "https://github.com/stackedlol/ascii-sharks"
+      },
+      {
+        id: "07",
+        slug: "1.0.6-1.html",
+        tint: "tint-slate",
+        pathLabel: "PATH 6 / NL - TWINE",
+        title: "Twine SugarCube (Grok Bot)",
+        builtWith: "Grok Bot (SugarCube in Twine), Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, Grok Imagine 2 & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.6-1.html",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: "08",
+        slug: "1.0.6-2.html",
+        tint: "tint-slate",
+        pathLabel: "PATH 6 / NL - TWINE",
+        title: "Twine Story (Argon)",
+        builtWith: "Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.6-2.html",
+        refLabel: "",
+        refUrl: ""
+      },
+      {
+        id: "09",
+        slug: "1.0.7.html",
+        tint: "tint-slate",
+        pathLabel: "PATH 7 / (HYBRID)SCRATCH",
+        title: "Hybrid Scratch Prototype",
+        builtWith: "Gemini 4 Argon, DeepSeek-V4.1-Flash-1017, GPT-Image 2.5 Sunburst & Qwen 3.6",
+        url: "https://yifanwo.github.io/dscape-archive/1.0.7.html",
+        refLabel: "unifiersofjapan.framer.website",
+        refUrl: "https://unifiersofjapan.framer.website/"
+      }
+    ];
+
+    let activeStageId = DEMO_CATALOG[0].id;
+    let selectedFavoriteId = "";
+
+    try {
+      const savedFav = localStorage.getItem("dscape_fav_demo");
+      if (savedFav && DEMO_CATALOG.some(d => d.id === savedFav)) {
+        selectedFavoriteId = savedFav;
+      }
+    } catch (_) {}
+
+    const stageViewport = document.getElementById("stage-viewport");
+    const stageSubtitle = document.getElementById("stage-subtitle");
+    const stageUrlDisplay = document.getElementById("stage-url-display");
+    const stagePathPill = document.getElementById("stage-path-pill");
+    const stageActiveTitle = document.getElementById("stage-active-title");
+    const stageVoteBtn = document.getElementById("stage-vote-btn");
+    const stageOpenBtn = document.getElementById("stage-open-btn");
+    const stagePrevBtn = document.getElementById("stage-prev-btn");
+    const stageNextBtn = document.getElementById("stage-next-btn");
+    const stageStepPills = document.getElementById("stage-step-pills");
+    const demoGrid = document.getElementById("demo-grid");
+    const ballotPills = document.getElementById("ballot-pills");
+    const demoError = document.getElementById("demo-error");
+    const formStatus = document.getElementById("form-status");
+
+    function switchStageTo(id, scrollStage) {
+      const changed = activeStageId !== id;
+      activeStageId = id;
+      renderGridAndPills();
+      renderStage(changed);
+      if (scrollStage) {
+        document.getElementById("stage-section").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    stagePrevBtn.addEventListener("click", () => {
+      const idx = DEMO_CATALOG.findIndex(d => d.id === activeStageId);
+      const prevIdx = (idx - 1 + DEMO_CATALOG.length) % DEMO_CATALOG.length;
+      switchStageTo(DEMO_CATALOG[prevIdx].id, false);
+    });
+
+    stageNextBtn.addEventListener("click", () => {
+      const idx = DEMO_CATALOG.findIndex(d => d.id === activeStageId);
+      const nextIdx = (idx + 1) % DEMO_CATALOG.length;
+      switchStageTo(DEMO_CATALOG[nextIdx].id, false);
+    });
+
+    // Smooth section navigation
+    document.getElementById("nav-stage-btn").addEventListener("click", () => {
+      document.getElementById("stage-section").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("nav-grid-btn").addEventListener("click", () => {
+      document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("nav-ballot-btn").addEventListener("click", () => {
+      document.getElementById("ballot-section").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function renderStage(reloadIframe) {
+      const demo = DEMO_CATALOG.find(d => d.id === activeStageId) || DEMO_CATALOG[0];
+      stageSubtitle.textContent = `📽️ ${demo.slug} — 50% zoom preview`;
+      stageUrlDisplay.textContent = demo.url;
+      stagePathPill.className = `dream-tag ${demo.tint}`;
+      stagePathPill.textContent = demo.pathLabel;
+      stageActiveTitle.textContent = `${demo.id} · ${demo.title}`;
+      stageOpenBtn.href = demo.url;
+
+      const isFav = selectedFavoriteId === demo.id;
+      stageVoteBtn.textContent = isFav ? `♥ Favorited (Demo ${demo.id})` : `♥ Favorite Demo ${demo.id}`;
+      stageVoteBtn.classList.toggle("is-selected", isFav);
+
+      if (reloadIframe) {
+        stageViewport.innerHTML = "";
+        const iframe = document.createElement("iframe");
+        iframe.className = "stage-iframe";
+        iframe.src = demo.url;
+        iframe.title = `${demo.title} live preview`;
+        iframe.loading = "lazy";
+        stageViewport.appendChild(iframe);
+      }
+    }
+
+    function renderGridAndPills() {
+      demoGrid.innerHTML = "";
+      ballotPills.innerHTML = "";
+      stageStepPills.innerHTML = "";
+
+      DEMO_CATALOG.forEach(demo => {
+        const isStage = demo.id === activeStageId;
+        const isFav = demo.id === selectedFavoriteId;
+
+        // 1. Render Curatorial Card
+        const card = document.createElement("article");
+        card.className = "demo-card" + (isStage ? " is-active-stage" : "") + (isFav ? " is-favorite" : "");
+
+        const topWrap = document.createElement("div");
+
+        const topRow = document.createElement("div");
+        topRow.className = "card-top-row";
+
+        const tag = document.createElement("span");
+        tag.className = `dream-tag ${demo.tint}`;
+        tag.textContent = demo.pathLabel;
+
+        const idx = document.createElement("span");
+        idx.className = "demo-index";
+        idx.textContent = demo.id;
+
+        topRow.append(tag, idx);
+
+        const title = document.createElement("h3");
+        title.className = "demo-title";
+        title.textContent = demo.title;
+
+        const stack = document.createElement("p");
+        stack.className = "demo-stack";
+        const strongLabel = document.createElement("strong");
+        strongLabel.textContent = "Built w/ ";
+        stack.append(strongLabel, document.createTextNode(demo.builtWith));
+
+        topWrap.append(topRow, title, stack);
+
+        if (demo.refUrl) {
+          const refStrip = document.createElement("div");
+          refStrip.className = "ref-strip";
+
+          const refLink = document.createElement("a");
+          refLink.href = demo.refUrl;
+          refLink.target = "_blank";
+          refLink.rel = "noopener noreferrer";
+          refLink.textContent = `Ref: ${demo.refLabel}`;
+
+          const refBadge = document.createElement("span");
+          refBadge.className = "ref-tag";
+          refBadge.textContent = "REF ↗";
+
+          refStrip.append(refLink, refBadge);
+          topWrap.appendChild(refStrip);
+        }
+
+        const bottomWrap = document.createElement("div");
+
+        const metaBar = document.createElement("div");
+        metaBar.className = "card-footer-meta";
+
+        const slugLink = document.createElement("a");
+        slugLink.className = "file-slug";
+        slugLink.href = demo.url;
+        slugLink.target = "_blank";
+        slugLink.rel = "noopener noreferrer";
+        slugLink.textContent = `${demo.slug} ↗`;
+
+        const statusLabel = document.createElement("span");
+        statusLabel.style.color = isStage ? "var(--lotus-teal)" : "var(--deep-rose)";
+        statusLabel.style.fontWeight = "700";
+        statusLabel.textContent = isStage ? "● ON STAGE" : "LIVE";
+
+        metaBar.append(slugLink, statusLabel);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.className = "btn btn-secondary";
+        previewBtn.textContent = isStage ? "● Previewing" : "Preview Stage";
+        previewBtn.addEventListener("click", () => {
+          const changed = activeStageId !== demo.id;
+          activeStageId = demo.id;
+          renderGridAndPills();
+          renderStage(changed);
+          document.getElementById("stage-section").scrollIntoView({ behavior: "smooth" });
+        });
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "btn btn-vote" + (isFav ? " is-selected" : "");
+        favBtn.textContent = isFav ? "♥ Favorited" : "♥ Favorite";
+        favBtn.addEventListener("click", () => {
+          selectFavorite(demo.id, true);
+        });
+
+        actions.append(previewBtn, favBtn);
+        bottomWrap.append(metaBar, actions);
+
+        card.append(topWrap, bottomWrap);
+        demoGrid.appendChild(card);
+
+        // 2. Render Synced Ballot Choice Pill with Version Number
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "choice-pill" + (isFav ? " is-selected" : "");
+        pill.setAttribute("role", "radio");
+        pill.setAttribute("aria-checked", isFav ? "true" : "false");
+
+        const metaRow = document.createElement("span");
+        metaRow.className = "pill-meta";
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "num";
+        numSpan.textContent = `#${demo.id}`;
+
+        const verSpan = document.createElement("span");
+        verSpan.className = "ver";
+        verSpan.textContent = `v${demo.slug.replace(".html", "")}`;
+
+        metaRow.append(numSpan, verSpan);
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "pill-name";
+        nameSpan.textContent = demo.title;
+
+        pill.append(metaRow, nameSpan);
+        pill.addEventListener("click", () => {
+          selectFavorite(demo.id, false);
+        });
+        ballotPills.appendChild(pill);
+
+        // 3. Render Stage Quick-Switcher Pill (01–09)
+        const stepPill = document.createElement("button");
+        stepPill.type = "button";
+        stepPill.className = "stage-step-pill" + (isStage ? " is-active" : "");
+        stepPill.setAttribute("role", "tab");
+        stepPill.setAttribute("aria-selected", isStage ? "true" : "false");
+        stepPill.title = `${demo.id} (v${demo.slug.replace(".html", "")}): ${demo.title}`;
+        stepPill.textContent = demo.id;
+        stepPill.addEventListener("click", () => {
+          switchStageTo(demo.id, false);
+        });
+        stageStepPills.appendChild(stepPill);
+      });
+    }
+
+    function selectFavorite(id, scrollToBallot) {
+      selectedFavoriteId = id;
+      demoError.classList.remove("visible");
+      formStatus.classList.remove("visible");
+      try {
+        localStorage.setItem("dscape_fav_demo", id);
+      } catch (_) {}
+      renderGridAndPills();
+      renderStage(false);
+      if (scrollToBallot) {
+        document.getElementById("ballot-section").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          const commentBox = document.getElementById("reader-comment");
+          if (commentBox) commentBox.focus({ preventScroll: true });
+        }, 450);
+      }
+    }
+
+    stageVoteBtn.addEventListener("click", () => {
+      selectFavorite(activeStageId, true);
+    });
+
+    // Headless Google Form Submission
+    document.getElementById("ballot-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      if (document.getElementById("website-hp").value) return;
+
+      if (!selectedFavoriteId) {
+        demoError.classList.add("visible");
+        return;
+      }
+
+      const chosenDemo = DEMO_CATALOG.find(d => d.id === selectedFavoriteId);
+      const versionLabel = chosenDemo ? `v${chosenDemo.slug.replace(".html", "")}` : "";
+      const favoriteLabel = chosenDemo ? `Demo ${chosenDemo.id} (${versionLabel}): ${chosenDemo.title}` : selectedFavoriteId;
+      const comment = document.getElementById("reader-comment").value.trim();
+
+      const submitBtn = document.getElementById("submit-ballot-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending to Curator...";
+
+      const formUrl = GOOGLE_FORM_CONFIG.formActionUrl.trim();
+      const thankYouText = `✦ Thank you for voting! Your favorite pick — "${favoriteLabel}" — and comments have been recorded. Thank you for exploring the DScape Archive showcase!`;
+
+      if (formUrl) {
+        try {
+          const formData = new FormData();
+          formData.append(GOOGLE_FORM_CONFIG.entryIds.favoriteDemo, favoriteLabel);
+          if (comment) formData.append(GOOGLE_FORM_CONFIG.entryIds.comment, comment);
+
+          await fetch(formUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: formData
+          });
+
+          formStatus.textContent = thankYouText;
+          formStatus.classList.add("visible", "success");
+          document.getElementById("reader-comment").value = "";
+        } catch (_) {
+          formStatus.textContent = "Network error while sending response. Please check your connection and try again.";
+          formStatus.classList.add("visible", "success");
+        }
+      } else {
+        formStatus.textContent = thankYouText;
+        formStatus.classList.add("visible", "success");
+        document.getElementById("reader-comment").value = "";
+      }
+
+      formStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Vote & Private Note →";
+    });
+
+    // Initial render
+    renderGridAndPills();
+    renderStage(true);
+
+    // Move spine elements to root level to avoid body stacking context blocking pointer events
+    document.addEventListener("DOMContentLoaded", () => {
+      const spineRight = document.querySelector(".spine-right");
+      const spineLeft = document.querySelector(".spine-left");
+      if (spineRight) document.documentElement.insertBefore(spineRight, document.body);
+      if (spineLeft) document.documentElement.insertBefore(spineLeft, document.body);
+    });
+  </script>
+</body>
+</html>
