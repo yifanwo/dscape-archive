@@ -49,8 +49,14 @@ Developed alongside the 2026-11-05 workshop **“(Vibe) Coding for Curating a We
 
 **NOTE:** 
 
-Paths are categorized and outlined in the workshop slides [(Vibe) Coding for Curating a Web-Native Exhibition](https://yifanwo.github.io/vibe-coding-exhibition-slides/) .
+Paths are categorized and outlined in the workshop slides [(Vibe) Coding for Curating a Web-Native Exhibition](https://yifanwo.github.io/vibe-coding-exhibition-slides/).
+
+## Quick Poll & Comment
+
+Which scroll choreography, visual style, storytelling format, or AI-assisted workflow resonated most with you? Pick your favorite and leave a comment.
+
+*Built with Gemini 4 Carbon and Google Form.*
+- https://yifanwo.github.io/dscape-archive/index.html
 
 ## Related
-
-[DScape](https://library.hkust.edu.hk/news-events/news/dscape-an-antiquarian-landscape) · [Digital Scholarship](https://library.hkust.edu.hk/ds) · [HKUST Library](https://library.hkust.edu.hk)
+[A "Minimal" (Vibe) Coding?](https://library.hkust.edu.hk/news-events/news/a-minimal-vibe-coding) · [DScape](https://library.hkust.edu.hk/news-events/news/dscape-an-antiquarian-landscape) · [Digital Scholarship](https://library.hkust.edu.hk/ds) · [HKUST Library](https://library.hkust.edu.hk)
